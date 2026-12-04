@@ -1,0 +1,23 @@
+# Experiment design. Every value can be overridden on the CLI.
+gaps_minutes: [0, 2, 4, 6, 10, 20, 31, 45]   # 0 is the zero-gap control
+repeats: 3                                    # 3 to 5. Raise to 5 for the published run.
+questions:
+  call1: "Reply with the single word OK."
+  call2: "Reply with the single word DONE."
+  ping: "Reply with the single word PING."
+prefix:
+  full: prefix/prefix_full.txt
+  tiny: prefix/prefix_tiny.txt
+  hashes: prefix/PREFIX_SHA256.txt
+salt_chars: 12                                # random hex salt placed at the very START of the prefix
+hit_min_fraction: 0.25                        # call 2 counts as a hit if cache_read_tokens >= this fraction of its input tokens
+chars_per_token_expected: 3.5                 # used only for the budget plan. Real counts come from usage fields.
+chars_per_token_worst: 3.0                    # pessimistic, used by the hard budget cap
+keepalive:
+  enabled: false                              # off by default. Turn on with --keepalive
+tiny:
+  gaps_minutes: [0, 1]                        # --tiny: control plus a short gap, 1 repeat
+  repeats: 1
+  keepalive_probe: true                       # tiny run also sends one keep-alive ping to test the ping request shape
+dry_run:
+  note: "--dry-run uses a virtual clock, so 45 simulated minutes take well under a second"

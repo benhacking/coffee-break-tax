@@ -1,0 +1,43 @@
+{
+  "python_version": "3.13",
+  "license": "Python Software Foundation License (https://docs.python.org/3/license.html)",
+  "files": [
+    {
+      "file": "cpython/Lib/argparse.py",
+      "chars": 102058,
+      "sha256": "536e65df75b5dae9d11d0fec05cb1faee86b41cf9fba4e7f2c3f54dbd7405488"
+    },
+    {
+      "file": "cpython/Lib/asyncio/tasks.py",
+      "chars": 39757,
+      "sha256": "821f2e08c8c33160250db98defbd5dc193b292ec057ae0565f372fbe6cfc5b5e"
+    },
+    {
+      "file": "cpython/Lib/json/decoder.py",
+      "chars": 12872,
+      "sha256": "6d95679fccf178f2af9e9eead42f8efb084c58735951dc47fce89aec11d44955"
+    },
+    {
+      "file": "cpython/Lib/json/encoder.py",
+      "chars": 16148,
+      "sha256": "4b24ae9c0efbe73272f6a891054b2f40cc6e07c3c9957b33a2ebc8da130e671e"
+    },
+    {
+      "file": "cpython/Lib/asyncio/base_events.py",
+      "chars": 3901,
+      "sha256": "1c4fda6e59d84989667d5f1707bedd0ad8c993797791b0f0194d9f7f1a1015a0"
+    }
+  ],
+  "system_prompt_sha256": "54bfc4a724a2581b034fba947f35cebdbb385c5c198ec46927271465b3f0ce1f",
+  "full": {
+    "chars": 177730,
+    "sha256": "b628ef6737e42cde3c548a22b0dd33ff8100e2c6c6f35540a8a4996704e5394c",
+    "approx_tokens_at_3p5_chars_per_token": 50780
+  },
+  "tiny": {
+    "chars": 22705,
+    "sha256": "701df9e3f82fd8a1a54585a775fff4440e3ee38283e0c4d5a38da5dd1dd5ed83",
+    "approx_tokens_at_3p5_chars_per_token": 6487
+  },
+  "note": "approx tokens are a rough estimate only. Real counts come from each provider's usage fields on call 1."
+}

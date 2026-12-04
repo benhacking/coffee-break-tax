@@ -1,0 +1,80 @@
+# Model and provider settings. Facts here were re-verified against live docs on 2026-12-02.
+# See README.md section "Verified vs unverified" for the evidence and the open items.
+models:
+  opus:
+    label: "Claude Opus 5.5"
+    provider: anthropic
+    model_id: claude-opus-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    variants: [default, long_ttl]        # keepalive is added with --keepalive
+    docs:
+      - https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+      - https://platform.claude.com/docs/en/build-with-claude/effort
+    request:
+      max_tokens: 300                    # hard cap on thinking + answer. Thinking is billed as output.
+      effort: low                        # output_config.effort. Thinking cannot be disabled on Opus 5.5.
+      long_ttl: "1h"                     # cache_control.ttl for the long_ttl variant
+    cache:
+      min_prefix_tokens: 512             # verified
+      default_ttl_minutes: 5             # verified, refreshed by every read
+      long_ttl_minutes: 60               # verified
+    keepalive:
+      interval_minutes: 4
+      mode: max_tokens_0                 # documented "pre-warm" request. Falls back to a tiny request on a 400.
+      fallback_max_tokens: 16
+    stagger_seconds: 4                   # delay between trial launches, to stay under rate limits
+    max_concurrency: 16                  # max simultaneous in-flight requests (sleeping trials do not count)
+
+  sol:
+    label: "GPT-6.2 Sol"
+    provider: openai
+    model_id: gpt-6.2-sol
+    api_key_env: OPENAI_API_KEY
+    variants: [default, long_ttl]
+    docs:
+      - https://developers.openai.com/api/docs/guides/prompt-caching
+      - https://developers.openai.com/api/docs/models/gpt-6.2-sol
+    request:
+      max_output_tokens: 300             # caps reasoning + answer. Reasoning is billed as output.
+      reasoning_effort: low              # "none" is rejected by the API for this model
+      cache_mode: explicit               # prompt_cache_options.mode. One breakpoint at the end of the prefix.
+      default_ttl: "30m"
+      long_ttl: "12h"
+      store: false
+    cache:
+      min_prefix_tokens: 1024            # verified
+      default_ttl_minutes: 30            # a MINIMUM lifetime. OpenAI may keep entries longer.
+      long_ttl_minutes: 720
+    keepalive:
+      interval_minutes: 4
+      mode: tiny_request                 # alternative: prewarm (prompt_cache_options.prewarm=true), UNVERIFIED as a refresh
+      tiny_max_output_tokens: 16
+    stagger_seconds: 4
+    max_concurrency: 16
+
+  neon:
+    label: "Gemini 4 Neon"
+    provider: gemini
+    model_id: gemini-4-neon
+    api_key_env: GEMINI_API_KEY
+    variants: [default]                  # no long-TTL option: explicit caching is not supported
+    docs:
+      - https://aistudio.google.com/docs/models/gemini-4-neon
+      - https://aistudio.google.com/docs/caching
+      - https://aistudio.google.com/docs/whats-new-gemini-4-neon
+    request:
+      api: interactions                  # client.interactions.create. Usage field: usage.total_cached_tokens
+      max_output_tokens: 300             # caps thinking + answer
+      thinking_level: low                # Neon default is high, so this must be set explicitly
+      store: false
+    cache:
+      min_prefix_tokens: 4096            # verified
+      default_ttl_minutes: null          # NOT documented as a guaranteed lifetime. Best effort, up to 24h. This is what we measure.
+      long_ttl_minutes: null
+      trailing_recompute_tokens: 2050    # documented: every request recomputes at least a trailing 2,050-token window at full price
+    keepalive:
+      interval_minutes: 4
+      mode: tiny_request
+      tiny_max_output_tokens: 16
+    stagger_seconds: 4
+    max_concurrency: 16

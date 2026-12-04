@@ -1,0 +1,5 @@
+anthropic>=2.16.0
+openai>=3.62.0
+google-genai>=2.3.0
+PyYAML>=6.0
+matplotlib>=3.8

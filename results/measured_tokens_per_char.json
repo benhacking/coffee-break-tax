@@ -1,0 +1,14 @@
+{
+  "opus": {
+    "input_tokens": 7226,
+    "chars_per_token": 3.142
+  },
+  "sol": {
+    "input_tokens": 4752,
+    "chars_per_token": 4.778
+  },
+  "neon": {
+    "input_tokens": 5583,
+    "chars_per_token": 4.067
+  }
+}
